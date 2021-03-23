@@ -22,10 +22,10 @@ Here is the solution how to do it properly:
         `}`
                          _**OR**_
   `protected override void Up(MigrationBuilder migrationBuilder)`
-        `{`        
-            `// migrationBuilder.AddForeignKey(`
-                `// name: "FK_Table1_Table2_Id",`
-                `// table: "Table1");`
+        `{`
+         `// migrationBuilder.AddForeignKey(`
+             `// name: "FK_Table1_Table2_Id",`
+             `// table: "Table1");`
         `}`
 
   Then type `Add-Migration <migration_name>` command again. It will create a new migration file with empty `Up()` and `Down()` methods. 
