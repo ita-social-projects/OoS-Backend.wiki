@@ -20,7 +20,9 @@ protected override void Up(MigrationBuilder migrationBuilder)
                 name: "FK_Table1_Table2_Id",
                 table: "Table1");
         }
+```
                          _**OR**_
+```dotnet
 protected override void Up(MigrationBuilder migrationBuilder)
         {
          // migrationBuilder.AddForeignKey(
