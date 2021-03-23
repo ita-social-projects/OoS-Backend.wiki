@@ -11,23 +11,23 @@ Here is the solution how to do it properly:
 
   1. if `Up()` and `Down()` methods are not empty, comment out that code, or just put a `return` at the top of the code like it is shown below, and run 
   `Update-Database` (this case happens when model state have been changed, but not applied to the local database).
-  
-`protected override void Up(MigrationBuilder migrationBuilder)`
-        `{`
-            `return;`
+```dotnet
+protected override void Up(MigrationBuilder migrationBuilder)
+        {
+            return;
             
-            `migrationBuilder.AddForeignKey(`
-                `name: "FK_Table1_Table2_Id",`
-                `table: "Table1");`
-        `}`
+            migrationBuilder.AddForeignKey(
+                name: "FK_Table1_Table2_Id",
+                table: "Table1");
+        }
                          _**OR**_
- `protected override void Up(MigrationBuilder migrationBuilder)`
-        `{`
-         `// migrationBuilder.AddForeignKey(`
-             `// name: "FK_Table1_Table2_Id",`
-             `// table: "Table1");`
-        `}`
-
+protected override void Up(MigrationBuilder migrationBuilder)
+        {
+         // migrationBuilder.AddForeignKey(
+             // name: "FK_Table1_Table2_Id",
+             // table: "Table1");
+        }
+```
   Then type `Add-Migration <migration_name>` command again. It will create a new migration file with empty `Up()` and `Down()` methods. 
 
   At this moment be especially careful: **open previous migrations file, copy commented out code from `Up()` and paste it into the last migration `Up()` 
