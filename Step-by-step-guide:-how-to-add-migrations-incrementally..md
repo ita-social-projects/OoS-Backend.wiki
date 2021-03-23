@@ -12,7 +12,7 @@ Here is the solution how to do it properly:
   1. if `Up()` and `Down()` methods are not empty, comment out that code, or just put a `return` at the top of the code like it is shown below, and run 
   `Update-Database` (this case happens when model state have been changed, but not applied to the local database).
   
-  `protected override void Up(MigrationBuilder migrationBuilder)`
+`protected override void Up(MigrationBuilder migrationBuilder)`
         `{`
             `return;`
             
@@ -21,7 +21,7 @@ Here is the solution how to do it properly:
                 `table: "Table1");`
         `}`
                          _**OR**_
-  `protected override void Up(MigrationBuilder migrationBuilder)`
+ `protected override void Up(MigrationBuilder migrationBuilder)`
         `{`
          `// migrationBuilder.AddForeignKey(`
              `// name: "FK_Table1_Table2_Id",`
