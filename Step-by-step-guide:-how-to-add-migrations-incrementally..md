@@ -1,6 +1,10 @@
 The idea of this process is basically this: the database and the developer's local model snapshot are not in the same state, so we are going to apply the current snapshot from the "develop" branch, and then add migrations which you have created locally over it.
 
 Here is the solution how to do it properly: 
+- remove the `_MigrationHistory` table from the database
+
+- remove individual migration files in your project's "Migrations" folder
+
 - open the Package Manager Console;
 
 - type `Add-Migration <migration_name>`;
