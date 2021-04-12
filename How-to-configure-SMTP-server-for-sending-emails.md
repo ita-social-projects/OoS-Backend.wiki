@@ -22,3 +22,6 @@ There are two ways to configure our server:
     Set your email address and password to authenticate:<br>
     `client.AuthenticateAsync(UserName, Password);`
 
+For send an email write such code:<br>
+`var message = new Message(new string[] { "recipient mail" }, "Some header", "This is the content from our email.");`<br>
+ `   _emailSender.SendEmailAsync(message);`
