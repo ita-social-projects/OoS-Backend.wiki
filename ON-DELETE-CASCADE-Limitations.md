@@ -78,3 +78,15 @@ So we can keep the blog-owner relationship required and configured for cascade d
 If we somehow forget to load including entities to DbContext and delete the relational entity, this would result in an exception _if the foreign key constraint in the database is not configured for cascade deletes_. So we need to analyze which property to set NO ACTION, which relational entities are more likely to be deleted.
 
 ![Cascade](https://user-images.githubusercontent.com/59091855/118833193-f0a1b980-b8c9-11eb-9952-31c726adf936.png)
+
+
+
+***
+In EF Core ReferentialAction.Restrict option is used for deletes, which is translated to ON DELETE NO ACTION for SQL Server.
+ Source: https://www.learnentityframeworkcore.com/conventions/one-to-many-relationship
+
+**Note** that some database engines do not support or correctly honor every ReferentialAction.
+  Documentation: https://docs.microsoft.com/en-us/dotnet/api/microsoft.entityframeworkcore.migrations.referentialaction?view=efcore-5.0
+So referential action is better to choose as it's named in DBMS.
+
+
