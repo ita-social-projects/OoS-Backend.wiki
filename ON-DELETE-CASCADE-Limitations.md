@@ -73,6 +73,12 @@ So we can keep the blog-owner relationship required and configured for cascade d
             .OnDelete(DeleteBehavior.ClientCascade);
     }
 
+Basically, a 'migration' is necessary when you want to update the database to be compatible with your new/changed code.
+
+OnModelCreating is necessary when you have to tell EF how the entities map to a database. You shouldn't confuse the two things.
+
+So in the method `OnModelCreating` we set our Behavior for EF Core, and in Migrations, we set `ReferentialAction` - how our Database is configured.
+
 ***
 
 If we somehow forget to load including entities to DbContext and delete the relational entity, this would result in an exception _if the foreign key constraint in the database is not configured for cascade deletes_. So we need to analyze which property to set NO ACTION, which relational entities are more likely to be deleted.
@@ -88,5 +94,3 @@ In EF Core ReferentialAction.Restrict option is used for deletes, which is trans
 **Note** that some database engines do not support or correctly honor every ReferentialAction.
   Documentation: https://docs.microsoft.com/en-us/dotnet/api/microsoft.entityframeworkcore.migrations.referentialaction?view=efcore-5.0
 So referential action is better to choose as it's named in DBMS.
-
-
