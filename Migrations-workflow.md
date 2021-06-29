@@ -23,10 +23,11 @@ You can continue on the project and _add (modify/delete)_ other files **but need
 What gives this approach to us?<br/>
 1. If our model(-s) changes again we don't need to create a new migration besides the previous. We can delete the current migration files, undo changes for Snapshot, and create only one final migration.<br/>
 2. Easily add new migrations to DEVELOP branch without conflicts.<br/>
-Before push the branch with migrations need:<br/>
-2.1 to delete these local uncommitted migrations <br/>
-2.2 merge develop into the current branch (there could be new migrations with the last Snapshot)<br/>
-2.3 create only one final migration and push the branch<br/>
+Before pushing the branch with migrations need:<br/>
+2.1 get all needed approvals in your PR from teammates (in our case 2 approval)<br/>
+2.2 to delete these local uncommitted migrations<br/>
+2.3 merge develop into the current branch (there could be new migrations with the last Snapshot)<br/>
+2.4 create only one final migration, commit, push the branch and then at the nearest time merge the current branch to DEVELOP branch<br/>
 
 Minuses:<br/>
 1. The migration files could be committed accidentally. In this case, need to revert the last commit.<br/>
