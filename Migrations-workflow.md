@@ -1,4 +1,4 @@
-##  In order to avoid migrations issue in future, I advise to use this workflow. The main idea is to commit your migrations file _just before pushing them to the GitHub repository_. Let me show this more clearly.
+##  In order to avoid migrations issues in future, I advise to use this workflow. The main idea is to commit your migrations files _only after getting all approvals in PR and before pushing your branch to the GitHub repository_. Let me show this more clearly.
 
 Let's imagine that you start working on your feature branch and first you need to _add (modify/delete)_ a new model.<br/>
 After the model successfully _add (modify/delete)_ usually the next step is migration.<br/>
