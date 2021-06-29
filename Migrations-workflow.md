@@ -15,7 +15,7 @@ Therefore, in our example, we can stage the model and context file (or separatel
 And commit only them without migration files.<br/>
 ![migration2](https://user-images.githubusercontent.com/73526573/117829024-06d0c980-b27b-11eb-8fb7-ffe8d8f806bb.JPG)
 
-You can continue on the project and _add (modify/delete)_ other files **but need necessarily to stage them before commit and always leave migration uncommitted**.<br/>
+You can continue on the project and _add (modify/delete)_ other files **but need necessarily to stage them before commit and always leave migration uncommitted**. And commit your migrations files only after getting all approvals in PR and before pushing your branch to the develop branch.<br/>
 ![migration4](https://user-images.githubusercontent.com/73526573/117831463-439dc000-b27d-11eb-848a-53a6e590be60.JPG)
 
 What gives this approach to us?<br/>
