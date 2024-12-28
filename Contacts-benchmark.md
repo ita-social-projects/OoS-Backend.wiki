@@ -357,3 +357,40 @@ Owned entities provide less flexibility because they can't be managed outside of
 | Method          | Mean    | Error    | StdDev   | Gen0      | Gen1      | Gen2      | Allocated |
 |---------------- |--------:|---------:|---------:|----------:|----------:|----------:|----------:|
 | Update_Separate | 1.354 s | 0.0536 s | 0.1546 s | 6000.0000 | 3000.0000 | 1000.0000 |   30.9 MB |
+
+## Owned entities update with split query.
+### Benchmark
+
+```csharp
+    [Benchmark]
+    public void Update_Owned()
+    {
+        using var ctx = new OwnedEntitiesDbContext(ConnectionString);
+    
+        var people = ctx.People
+            .Include(p => p.Contact)
+            .ThenInclude(c => c.Addresses)
+            .Include(p => p.Contact)
+            .ThenInclude(c => c.Emails)
+            .Include(p => p.Contact)
+            .ThenInclude(c => c.Phones)
+            .Take(1000)
+            .AsSplitQuery()
+            .ToList();
+    
+        foreach (var p in people)
+        {
+            p.FirstName += "_Updated";
+            if (p.Contact.Phones.Count != 0)
+                p.Contact.Phones[0].Number = "UPDATED-" + p.Contact.Phones[0].Number;
+        }
+    
+        ctx.SaveChanges();
+    }
+```
+
+### Results
+
+| Method       | Mean    | Error    | StdDev   | Gen0      | Gen1      | Gen2      | Allocated |
+|------------- |--------:|---------:|---------:|----------:|----------:|----------:|----------:|
+| Update_Owned | 5.225 s | 0.1007 s | 0.1160 s | 5000.0000 | 2000.0000 | 1000.0000 |  25.72 MB |
