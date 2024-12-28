@@ -318,3 +318,42 @@ The similar benchmarks were run:
 Separate entities can be used without the business entity (person in this example), e.g., we can query or modify them without queriyng Person or any other business entity table. They can provide more flexibility, but require more custom logic.
 
 Owned entities provide less flexibility because they can't be managed outside of the business entity scope, but in general this is what we need by requirement, and they require a bit less custom logic at first glance.
+
+# Additional benchmarks
+## Separate entities update with split query.
+### Benchmark
+
+```csharp
+    [Benchmark]
+    public void Update_Separate()
+    {
+        using var ctx = new SeparateEntitiesDbContext(ConnectionString);
+
+        // Just take a small sample for demonstration
+        var people = ctx.People
+            .Include(p => p.Contact)
+            .ThenInclude(c => c.Addresses)
+            .Include(p => p.Contact)
+            .ThenInclude(c => c.Emails)
+            .Include(p => p.Contact)
+            .ThenInclude(c => c.Phones)
+            .Take(1000)
+            .AsSplitQuery()
+            .ToList();
+
+        foreach (var p in people)
+        {
+            p.FirstName += "_Updated";
+            if (p.Contact.Phones.Count != 0)
+                p.Contact.Phones[0].Number = "UPDATED-" + p.Contact.Phones[0].Number;
+        }
+
+        ctx.SaveChanges();
+    }
+```
+
+### Results
+
+| Method          | Mean    | Error    | StdDev   | Gen0      | Gen1      | Gen2      | Allocated |
+|---------------- |--------:|---------:|---------:|----------:|----------:|----------:|----------:|
+| Update_Separate | 1.354 s | 0.0536 s | 0.1546 s | 6000.0000 | 3000.0000 | 1000.0000 |   30.9 MB |
