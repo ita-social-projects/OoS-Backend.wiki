@@ -10,7 +10,7 @@ Query parameters that needs to be sent:
 - Normal query parameters for OAuth `client_id` and `response_type=code`
 - `redirect_uri`: currently only `http://localhost:5433/callback/idgovua` is supported.
 - `auth_type`: list of possible login options, e.g, `dig_sign,bank_id,diia_id`
-- `state`: [random string](https://auth0.com/docs/secure/attack-protection/state-parameters) that needs to be validated later. Check if OpedIdDict OAuth client supports this out of the box. If not - need to have custom implementation. Min 10 max 512 characters.
+- `state`: [random string](https://auth0.com/docs/secure/attack-protection/state-parameters) that needs to be validated later. Min 10 max 512 characters.
 - `scope`: can be empty, not checked
 
 ## Token request
